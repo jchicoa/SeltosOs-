@@ -16,3 +16,12 @@
 local.properties
 .env
 debug.keystore
+.gradle/
+build/
+app/build/
+keystore.properties
+*.jks
+*.keystore
+node_modules/
+dist/
+app/src/main/assets/web/
