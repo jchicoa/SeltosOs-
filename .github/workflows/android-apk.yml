@@ -1,67 +1,36 @@
 name: Build SeltosOs APK
-
 on:
   push:
-    branches: [ "main" ]
-  pull_request:
     branches: [ "main" ]
   workflow_dispatch:
     inputs:
       build_variant:
-        description: "debug, release o both"
+        description: "debug o release"
         required: true
         default: "debug"
         type: choice
         options:
           - debug
           - release
-          - both
-
 jobs:
   build-apk:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Setup JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: "temurin"
           java-version: "17"
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-      - name: Build frontend if present
-        run: |
-          WEB_SRC=""
-          if [ -d "seltosmate-os" ] && [ -f "seltosmate-os/package.json" ]; then
-            WEB_SRC="seltosmate-os"
-          elif [ -d "web-frontend" ] && [ -f "web-frontend/package.json" ]; then
-            WEB_SRC="web-frontend"
-          fi
-          if [ -n "$WEB_SRC" ]; then
-            cd "$WEB_SRC"
-            if [ -f "package-lock.json" ]; then npm ci; else npm install; fi
-            npm run build
-            MODULE_DIR="app"
-            [ -d "${GITHUB_WORKSPACE}/App" ] && [ ! -d "${GITHUB_WORKSPACE}/app" ] && MODULE_DIR="App"
-            ASSETS_DIR="${GITHUB_WORKSPACE}/${MODULE_DIR}/src/main/assets/web"
-            rm -rf "$ASSETS_DIR"
-            mkdir -p "$ASSETS_DIR"
-            cp -r dist/. "$ASSETS_DIR/"
-          fi
-      - name: Grant execute permission to Gradle wrapper
-        run: |
-          if [ -f "./gradlew" ]; then chmod +x ./gradlew; fi
+      - uses: android-actions/setup-android@v3
       - name: Build Debug APK
-        if: ${{ github.event.inputs.build_variant != 'release' }}
         run: |
-          if [ -x "./gradlew" ]; then
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
             ./gradlew assembleDebug --no-daemon
           else
             gradle assembleDebug --no-daemon
           fi
       - name: Upload Debug APK
-        if: ${{ github.event.inputs.build_variant != 'release' }}
         uses: actions/upload-artifact@v4
         with:
           name: SeltosOs-debug-apk
