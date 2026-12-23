@@ -21,7 +21,7 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
-      - uses: android-actions/setup-android@v4
+      - uses: android-actions/setup-android@v3
       - name: Build Debug APK
         run: |
           if [ -f "./gradlew" ]; then
