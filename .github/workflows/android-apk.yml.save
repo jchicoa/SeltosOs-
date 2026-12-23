@@ -1,0 +1,91 @@
+name: Build SeltosOs APK
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+á
+name: Build SeltosOs APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Configurar Android SDK (sin paquete tools obsoleto)
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: '16.0'
+          packages: |
+            platform-tools
+            build-tools;34.0.0
+            platforms;android-34
+
+      - name: Aceptar licencias de Android SDK automáticamente
+        run: yes | sdkmanager --licenses > /dev/null || true
+
+      - name: Verificar o generar Gradle Wrapper
+        run: |
+          if [ ! -f "./gradlew" ]; then
+            echo "gradlew no encontrado, generando wrapper..."
+            sudo apt-get update && sudo apt-get install -y gradle
+            gradle wrapper --gradle-version 8.5 --no-daemon
+          fi
+          chmod +x ./gradlew
+
+      - name: Compilar APK Debug
+        run: ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Subir APK compilada
+        uses: actions/upload-artifact@v4
+        with:
+          name: SeltosOs-debug-apk
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: error
+    inputs:
+      build_variant:
+        description: "debug o release"
+        required: true
+        default: "debug"
+        type: choice
+        options:
+          - debug
+          - release
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - name: Build Debug APK
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug --no-daemon
+          else
+            gradle assembleDebug --no-daemon
+          fi
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SeltosOs-debug-apk
+          path: "**/build/outputs/apk/debug/*.apk"
+          if-no-files-found: error
