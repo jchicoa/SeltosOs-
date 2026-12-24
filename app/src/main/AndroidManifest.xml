@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
@@ -128,6 +131,14 @@
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
 
+            <service
+            android:name=".auto.SeltosAutoService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="androidx.car.app.CarAppService" />
+                <category android:name="androidx.car.app.category.IOT" />
+            </intent-filter>
+        </service>
     </application>
 
 </manifest>
