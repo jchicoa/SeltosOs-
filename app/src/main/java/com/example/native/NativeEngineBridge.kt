@@ -18,8 +18,8 @@ object NativeEngineBridge {
 
     fun statusLabel(nativeDir: String): String {
         val extraSo = File(nativeDir).listFiles()?.filter { it.extension == "so" }?.map { it.name } ?: emptyList()
-        val base = if (isLoaded) engineVersion() else "Fallback-JS/Kotlin"
-        return if (extraSo.isEmpty()) base else "$base + ${extraSo.joinToString(",")}"
+        val base = if (isLoaded) engineVersion() else "OEM"
+        return if (extraSo.isEmpty()) base else "$base · ${extraSo.joinToString(",")}"
     }
 
     external fun engineVersion(): String

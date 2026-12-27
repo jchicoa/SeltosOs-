@@ -12,7 +12,7 @@
 
     <application
         android:allowBackup="true"
-        android:label="SeltosOs DashCore"
+        android:label="Kia Seltos EX 2021"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true">
 

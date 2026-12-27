@@ -17,15 +17,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: "temurin"
           java-version: "17"
       - name: Verify Android SDK env
         run: |
           echo "ANDROID_HOME=${ANDROID_HOME:-}"
-          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT:-}"
-          ls -la "${ANDROID_HOME:-/usr/local/lib/android/sdk}" || true
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
       - name: Build Debug APK
         run: |

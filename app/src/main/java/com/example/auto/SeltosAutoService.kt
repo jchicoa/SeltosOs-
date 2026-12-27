@@ -17,10 +17,10 @@ class SeltosAutoService : CarAppService() {
         override fun onCreateScreen(intent: Intent): Screen = object : Screen(carContext) {
             override fun onGetTemplate(): Template {
                 val pane = Pane.Builder()
-                    .addRow(Row.Builder().setTitle("Kia Seltos EX 2021 (Negro)").addText("Mapas 2D/3D · OBD-II · LED").build())
-                    .addRow(Row.Builder().setTitle("myQ Portón").addText("Abrir / Cerrar").build())
+                    .addRow(Row.Builder().setTitle("Kia Seltos EX 2021").addText("Tablero").build())
+                    .addRow(Row.Builder().setTitle("myQ").addText("Portón").build())
                     .build()
-                return PaneTemplate.Builder(pane).setTitle("SeltosOs-").setHeaderAction(Action.APP_ICON).build()
+                return PaneTemplate.Builder(pane).setTitle("Kia Seltos EX 2021").setHeaderAction(Action.APP_ICON).build()
             }
         }
     }
