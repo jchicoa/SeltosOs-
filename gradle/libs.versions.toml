@@ -9,7 +9,7 @@ lifecycleViewmodelCompose = "2.8.7"
 lifecycleRuntimeCompose = "2.8.7"
 activityCompose = "1.10.1"
 kotlin = "2.4.21"
-composeBom = "2024.09.00"
+composeBom = "2024.10.01"
 googleDevtoolsKsp = "2.3.5"
 navigationCompose = "2.8.9"
 roomRuntime = "2.7.0"
@@ -43,6 +43,7 @@ googleid = "1.1.1"
 media3 = "1.5.1"
 carApp = "1.4.0"
 webkit = "1.12.1"
+usbSerial = "3.7.3"
 
 
 [libraries]
@@ -104,6 +105,7 @@ androidx-media3-session = { group = "androidx.media3", name = "media3-session", 
 androidx-car-app = { group = "androidx.car.app", name = "app", version.ref = "carApp" }
 androidx-car-app-projected = { group = "androidx.car.app", name = "app-projected", version.ref = "carApp" }
 androidx-webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
+usb-serial-android = { group = "com.github.mik3y", name = "usb-serial-for-android", version.ref = "usbSerial" }
 
 
 [plugins]

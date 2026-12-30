@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">SeltosMate OS</string>
+    <string name="app_name">SeltosOs Pro</string>
+    <string name="app_name_short">SeltosOs</string>
     <string name="telemetry_speed_kmh">KM/H</string>
     <string name="telemetry_speed_mph">MPH</string>
     <string name="obd_rpm">RPM</string>

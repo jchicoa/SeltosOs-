@@ -1,6 +1,8 @@
 {
-  "name": "SeltosMate OS",
-  "description": "Automotive split-screen cockpit, live GPS & BLE OBD-II telemetry, unrestricted media & streaming hub, dual-view app launcher, MyQ garage control, and Android Auto companion for the 2021 Kia Seltos.",
+  "name": "SeltosOs Pro",
+  "description": "SeltosOs Pro: cabina pantalla dividida para Kia Seltos EX 2021 (Gen2V 8\" 1280x480), Android Auto, mapas offline OSM, ELM327 OBD-II (BLE/clasico/Wi-Fi/USB), DTC en espanol con voz es-MX, multimedia sin restriccion y mantenimiento.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

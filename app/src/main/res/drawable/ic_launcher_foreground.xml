@@ -1,8 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="66dp"
-        android:height="66dp"
-        android:drawable="@drawable/seltosmate_icon_fg"
-        android:gravity="center" />
-</layer-list>
+<!-- SeltosOs Pro: bisel metálico, tacómetro azul eléctrico/morado, Seltos negra -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Bisel metálico -->
+    <path
+        android:pathData="M54,10 a44,44 0 1,0 0.01,0"
+        android:strokeWidth="3.5"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="10" android:startY="10"
+                android:endX="98" android:endY="98"
+                android:startColor="#E8EDF4"
+                android:centerColor="#5B6472"
+                android:endColor="#C7CEDA"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- Arco tacómetro azul eléctrico -> morado -->
+    <path
+        android:pathData="M22,76 A38,38 0 1,1 86,76"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="16" android:startY="54"
+                android:endX="92" android:endY="54"
+                android:startColor="#00A3FF"
+                android:centerColor="#5E5BFF"
+                android:endColor="#B537F2"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+    <!-- Marcas de precisión -->
+    <path
+        android:pathData="M24,70 L29,66 M28,50 L34,50 M38,32 L42,37 M54,24 L54,30 M70,32 L66,37 M80,50 L74,50 M84,70 L79,66"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeColor="#D7DEE8"
+        android:fillColor="#00000000" />
+
+    <!-- Aguja luminosa -->
+    <path
+        android:pathData="M54,58 L74,36"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:strokeColor="#FF3355"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M54,53 a5,5 0 1,0 0.01,0"
+        android:fillColor="#E8EDF4" />
+
+    <!-- Silueta Seltos negra -->
+    <path
+        android:pathData="M24,84 L28,74 Q29,70 36,69 L46,60 Q49,57 55,57 L66,57 Q72,57 76,62 L80,68 Q86,70 86,75 L86,84 L78,84 A6,6 0 0,0 66,84 L46,84 A6,6 0 0,0 34,84 Z"
+        android:fillColor="#05070A"
+        android:strokeWidth="1.4"
+        android:strokeColor="#00A3FF" />
+    <path
+        android:pathData="M40,84 a5,5 0 1,0 0.01,0 M72,84 a5,5 0 1,0 0.01,0"
+        android:fillColor="#10141B"
+        android:strokeWidth="1.6"
+        android:strokeColor="#9AA6B5" />
+</vector>

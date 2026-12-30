@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar">
+    <!-- Inmersivo sin barra nativa (equivalente Material NoActionBar Fullscreen) -->
+    <style name="Theme.SeltosOsPro" parent="android:Theme.Material.NoActionBar.Fullscreen">
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
     </style>
+    <!-- Alias histórico usado por previews/tests -->
+    <style name="Theme.MyApplication" parent="Theme.SeltosOsPro" />
 </resources>

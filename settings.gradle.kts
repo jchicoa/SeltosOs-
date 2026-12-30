@@ -19,9 +19,11 @@ dependencyResolutionManagement {
   repositories {
     google()
     mavenCentral()
+    // usb-serial-for-android (CH340/FTDI/PL2303/CP2102) se publica en jitpack
+    maven { url = uri("https://jitpack.io") }
   }
 }
 
-rootProject.name = "My Application"
+rootProject.name = "SeltosOsPro"
 
 include(":app")

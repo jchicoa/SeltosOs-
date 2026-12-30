@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Render vectorial Seltos EX negra (overlay cabina). Si se sustituye por
+     un PNG con el mismo nombre, la UI lo usa; si falta, hay fallback. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="320dp"
+    android:height="150dp"
+    android:viewportWidth="320"
+    android:viewportHeight="150">
+    <path
+        android:pathData="M18,118 L30,88 Q34,78 54,75 L96,44 Q108,35 132,34 L196,34 Q220,35 238,52 L262,72 Q292,78 298,94 L300,118 L272,118 A24,24 0 0,0 224,118 L112,118 A24,24 0 0,0 64,118 Z"
+        android:fillColor="#05070A"
+        android:strokeWidth="2"
+        android:strokeColor="#2E9BFF" />
+    <path
+        android:pathData="M104,72 L132,46 L188,46 L222,72 Z"
+        android:fillColor="#131B26"
+        android:strokeWidth="1.5"
+        android:strokeColor="#3D4B5E" />
+    <path
+        android:pathData="M88,118 a20,20 0 1,0 0.01,0 M248,118 a20,20 0 1,0 0.01,0"
+        android:fillColor="#0B0F14"
+        android:strokeWidth="4"
+        android:strokeColor="#8E9AAB" />
+    <path
+        android:pathData="M88,118 a7,7 0 1,0 0.01,0 M248,118 a7,7 0 1,0 0.01,0"
+        android:fillColor="#C7CEDA" />
+    <path
+        android:pathData="M30,96 L286,96"
+        android:strokeWidth="2"
+        android:strokeColor="#B537F2"
+        android:fillColor="#00000000" />
+</vector>

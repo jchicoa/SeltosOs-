@@ -2,12 +2,12 @@
 #include <cmath>
 
 extern "C" JNIEXPORT jstring JNICALL
-Java_com_example_native_NativeEngineBridge_engineVersion(JNIEnv* env, jobject) {
+Java_com_jchicoa_seltosos_native_NativeEngineBridge_engineVersion(JNIEnv* env, jobject) {
     return env->NewStringUTF("dashcore_engine-1.0");
 }
 
 extern "C" JNIEXPORT jfloat JNICALL
-Java_com_example_native_NativeEngineBridge_projectRouteMeters(
+Java_com_jchicoa_seltosos_native_NativeEngineBridge_projectRouteMeters(
     JNIEnv*, jobject, jdouble lat1, jdouble lon1, jdouble lat2, jdouble lon2) {
     const double R = 6371000.0;
     const double dLat = (lat2 - lat1) * 3.141592653589793 / 180.0;

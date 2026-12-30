@@ -1,4 +1,5 @@
 import com.google.gms.googleservices.GoogleServicesPlugin.MissingGoogleServicesStrategy
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
   alias(libs.plugins.android.application)
@@ -15,12 +16,12 @@ android {
             path = file("src/main/cpp/CMakeLists.txt")
         }
     }
-  namespace = "com.example"
+  namespace = "com.jchicoa.seltosos"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.example"
-    minSdk = 24
+    applicationId = "com.jchicoa.seltosos"
+    minSdk = 26
     targetSdk = 36
     versionCode = 1
     versionName = "1.0"
@@ -53,16 +54,25 @@ android {
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
-      signingConfig = signingConfigs.getByName("release")
+      // Firma release solo si el keystore existe: sin él, assembleRelease
+      // genera APK sin firmar en vez de fallar (spec SeltosOs Pro).
+      val releaseKeystore = file(
+        System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
+      )
+      if (releaseKeystore.exists()) {
+        signingConfig = signingConfigs.getByName("release")
+      }
     }
     debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
+      // debug.keystore del proyecto si existe; si no, firma debug por defecto.
+      if (file("${rootDir}/debug.keystore").exists()) {
+        signingConfig = signingConfigs.getByName("debugConfig")
+      }
     }
   }
   compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
   buildFeatures {
     compose = true
@@ -72,6 +82,12 @@ android {
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
+  }
+}
+
+kotlin {
+  compilerOptions {
+    jvmTarget.set(JvmTarget.JVM_17)
   }
 }
 
@@ -136,6 +152,7 @@ dependencies {
   implementation(libs.androidx.car.app)
   implementation(libs.androidx.car.app.projected)
   implementation(libs.androidx.webkit)
+  implementation(libs.usb.serial.android)
   testImplementation(libs.androidx.compose.ui.test.junit4)
   testImplementation(libs.androidx.core)
   testImplementation(libs.androidx.junit)
